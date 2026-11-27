@@ -1,529 +1,422 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CORPO 360° | Heleno Carneiro</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --deep-black: #0a0a0a;
-            --charcoal: #121212;
-            --olive-accent: #556b2f;
-            --off-white: #e5e5e5;
-            --yellow-ball: #ffff00;
-        }
-        body {
-            background-color: var(--deep-black);
-            color: var(--off-white);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-            cursor: none;
-        }
-        .olive-text { color: var(--olive-accent); }
-        .olive-line { background-color: var(--olive-accent); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORPO 360° · Metodologia de movimento · por HelenoAr</title>
+<meta name="description" content="CORPO 360°: metodologia de movimento criada por Heleno Carneiro. Workshop para artistas do corpo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="tratadas/IMG_0108_duo.jpg">
+<style>
+/* Rebranding HelenoAr (diretriz v4.11). CORPO 360°: cor #DB7082. Secao 9.4: luzes que pulsam + cabeca que bate. */
+:root {
+  --grafite: #1C1C1C; --offwhite: #F2F0EC; --papel: #ECEAE4; --cinza-claro: #CFCDC7; --cinza: #4A4946;
+  --marca: #DB7082; --gutter: clamp(20px, 7.6vw, 110px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--grafite); scroll-behavior: smooth; }
+body { background: var(--grafite); color: var(--offwhite); font-family: 'Archivo', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--marca); color: var(--grafite); }
 
-        /* Language Switcher Styles */
-        .lang-switcher {
-            position: fixed;
-            top: 30px;
-            right: 30px;
-            z-index: 10000;
-            display: flex;
-            gap: 20px;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 0.2em;
-        }
-        .lang-option {
-            cursor: none;
-            color: var(--off-white);
-            opacity: 0.4;
-            transition: all 0.3s ease;
-            padding: 4px 0;
-            position: relative;
-        }
-        .lang-option:hover, .lang-option.active {
-            opacity: 1;
-            color: var(--yellow-ball);
-        }
-        .lang-option.active::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background-color: var(--yellow-ball);
-        }
+/* Grao: ruido gaussiano desvio 9, meia resolucao ampliada, sobre tudo */
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 90;
+  background: url(marca/grao.png); background-size: 256px; mix-blend-mode: overlay; }
 
-        .custom-cursor {
-            width: 20px;
-            height: 20px;
-            background-color: var(--yellow-ball);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.1s ease-out;
-            mix-blend-mode: difference;
-        }
-        .bg-particle {
-            position: fixed;
-            background-color: var(--yellow-ball);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.3;
-            filter: blur(2px);
-        }
+/* Tipografia (diretriz 6) */
+.titulo { font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: .3em; line-height: 1.05; }
+.rotulo { font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; line-height: 1.3; }
+.frase { font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.corrido { font-weight: 400; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.45; }
+.corrido b, .nome { font-weight: 600; }
+.forte { font-weight: 800; text-transform: uppercase; font-stretch: 62%; letter-spacing: .1em; }
+.marca-nome { text-transform: none !important; }
+.cor { color: var(--marca); }
+.claro { color: var(--cinza-claro); }
+.fio { border-top: 1px solid rgba(207,205,199,.3); }
 
-        /* Video Monumental Styles */
-        .video-section {
-            padding: 100px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 40px;
-        }
-        .video-container {
-            position: relative;
-            width: 100%;
-            max-width: 1100px;
-            aspect-ratio: 16 / 9;
-            background-color: #000;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.1);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-        }
-        .video-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: rgba(10, 10, 10, 0.7);
-            backdrop-filter: blur(8px);
-            cursor: pointer;
-            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .play-button {
-            width: 90px;
-            height: 90px;
-            background-color: var(--yellow-ball);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.3s ease;
-            animation: play-pulse 2s infinite;
-        }
-        .play-button svg {
-            width: 30px;
-            height: 30px;
-            fill: var(--deep-black);
-            margin-left: 5px;
-        }
-        .play-button:hover {
-            transform: scale(1.1);
-        }
-        @keyframes play-pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.7); }
-            70% { box-shadow: 0 0 0 25px rgba(255, 255, 0, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 255, 0, 0); }
-        }
-        .video-hint {
-            margin-top: 24px;
-            color: var(--off-white);
-            text-transform: uppercase;
-            letter-spacing: 0.3em;
-            font-size: 0.7rem;
-            opacity: 0.6;
-            font-weight: 600;
-        }
+/* Topo: idiomas */
+.idiomas { position: fixed; top: 34px; right: var(--gutter); z-index: 80; display: flex; gap: 14px; }
+.idiomas button { background: none; border: 0; color: var(--offwhite); cursor: pointer; padding: 4px 0; font: inherit; }
+.idiomas button.ativo { text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.idiomas button:focus-visible, a:focus-visible, .play-btn:focus-visible { outline: 2px solid var(--marca); outline-offset: 4px; }
 
-        .image-hero-container {
-            position: relative;
-            width: 100%;
-            height: 95vh;
-            overflow: hidden;
-        }
-        .image-hero {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-        }
-        .manifesto-block {
-            padding: 0 2rem;
-            max-width: 1200px;
-            margin: -10vh auto 0;
-            position: relative;
-            z-index: 10;
-        }
-        .section-divider {
-            height: 1px;
-            width: 100%;
-            background-color: var(--olive-accent);
-            opacity: 0.3;
-            margin: 4rem 0;
-        }
-        .text-monumental {
-            font-size: clamp(5rem, 15vw, 12rem);
-            line-height: 0.85;
-            will-change: transform;
-        }
+/* Tela */
+.tela { position: relative; min-height: 100svh; overflow: hidden; }
+.cheia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mancha { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; animation: deriva 28s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes deriva { from { transform: translate(0,0) scale(1); } to { transform: translate(-2.5%,1.5%) scale(1.04); } }
+.zoom { animation: zoom 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.05); } }
 
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            10% { transform: scale(1.03); }
-            20% { transform: scale(1); }
-            30% { transform: scale(1.06); }
-            40% { transform: scale(1); }
-        }
+/* Linha-corpo: SVG em % da caixa; cabeca 28 px; rotulo 32 px abaixo do centro */
+.linha { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+.linha svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.linha .tr { fill: none; stroke: var(--marca); stroke-width: 4; vector-effect: non-scaling-stroke; }
+.cabeca { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--marca);
+  animation: bate-cab 2.6s ease-in-out infinite; }
+.cabeca::before, .cabeca::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--marca); opacity: 0;
+  animation: onda 5.2s cubic-bezier(.2,.6,.3,1) infinite; }
+.cabeca::after { animation-delay: 2.6s; }
+@keyframes bate-cab { 0%,100% { transform: scale(1); } 10% { transform: scale(1.12); } 20% { transform: scale(1); } 30% { transform: scale(1.22); } 40% { transform: scale(1); } }
+@keyframes onda { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(5); opacity: 0; } }
+.sob { position: absolute; width: 220px; margin-left: -110px; text-align: center; z-index: 21; }
+/* a linha entra devagar so na abertura */
+.entra .tr { stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: desenha 2.2s cubic-bezier(.45,0,.2,1) .3s forwards; }
+.entra .cabeca, .entra .sob { opacity: 0; animation: surge .6s ease 2.2s forwards, bate-cab 2.6s ease-in-out 2.8s infinite; }
+.entra .sob { animation: surge .6s ease 2.2s forwards; }
+@keyframes desenha { to { stroke-dashoffset: 0; } }
+@keyframes surge { to { opacity: 1; } }
 
-        .animate-heartbeat {
-            animation: heartbeat 1.5s ease-in-out infinite;
-            display: inline-block;
-        }
+/* Luzes que pulsam (diretriz 9.4) */
+.luzes { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.luz { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(219,112,130,.95) 0%, rgba(219,112,130,.45) 38%, rgba(219,112,130,0) 70%);
+  mix-blend-mode: screen; will-change: transform, opacity;
+  animation: flutua var(--d) ease-in-out infinite alternate, bate var(--b) ease-in-out infinite; animation-delay: var(--atraso), var(--atraso); }
+@keyframes flutua { from { translate: 0 0; } to { translate: var(--dx) var(--dy); } }
+@keyframes bate { 0%,100% { opacity: var(--o); scale: 1; } 10% { opacity: calc(var(--o) * 1.5); scale: 1.08; } 20% { opacity: var(--o); scale: 1; }
+  30% { opacity: calc(var(--o) * 1.8); scale: 1.14; } 45% { opacity: var(--o); scale: 1; } }
 
-        .cursor-hover {
-            transform: scale(2.5) !important;
-            background-color: rgba(255, 255, 255, 0.4) !important;
-        }
+.conteudo { position: relative; z-index: 30; }
 
-        .gallery-container {
-            padding: 100px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            grid-auto-rows: 200px;
-            grid-auto-flow: dense;
-            gap: 2rem;
-        }
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            background-color: #1a1a1a;
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            cursor: none;
-            opacity: 0.8;
-        }
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-            filter: grayscale(30%);
-        }
-        .gallery-item:hover {
-            opacity: 1;
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-        }
-        .gallery-item:hover img {
-            transform: scale(1.05);
-            filter: grayscale(0%);
-        }
-        /* Modular Sizes for Dense Grid */
-        .img-large { grid-column: span 2; grid-row: span 2; }
-        .img-tall { grid-row: span 2; }
-        .img-wide { grid-column: span 2; }
-        .img-standard { grid-column: span 1; grid-row: span 1; }
-    </style>
+/* 1 · ABERTURA: palco de proporcao fixa, para o titulo ficar sempre no mesmo lugar em relacao a figura */
+#inicio { min-height: 0; display: flex; justify-content: center; background: var(--grafite); }
+.palco { position: relative; width: min(100vw, 160svh); aspect-ratio: 16 / 10; container-type: inline-size; overflow: hidden; }
+.palco .foto, .palco .figura { position: absolute; left: 0; top: -4.17cqw; width: 100cqw; height: auto; max-width: none; }
+.palco .foto { z-index: 1; }
+.palco .figura { z-index: 10; }
+.palco .nome-gigante { position: absolute; z-index: 5; left: 6.67cqw; top: 11.8cqw; font-size: 12.22cqw; line-height: 1.05; white-space: nowrap; color: var(--marca); }
+.palco .bordas { position: absolute; inset: 0; z-index: 11; pointer-events: none;
+  background: linear-gradient(90deg, var(--grafite), rgba(28,28,28,0) 3%, rgba(28,28,28,0) 97%, var(--grafite)); opacity: 0; }
+@media (min-aspect-ratio: 1601/1000) { .palco .bordas { opacity: 1; } }
+.palco .assina { position: absolute; z-index: 30; left: 7.64cqw; bottom: 4.17cqw; }
+.palco .assina .rotulo:first-child { font-size: clamp(14px, 1.11cqw, 18px); }
+.palco .linha .sob { top: calc(9.33% + 32px); }
+
+/* 2 · MANIFESTO */
+#manifesto-1 .conteudo { padding: 22svh var(--gutter) 18svh calc(var(--gutter) + 13%); max-width: calc(900px + var(--gutter) + 13%); }
+#manifesto-1 .p1 { font-size: clamp(24px, 2.1vw, 32px); line-height: 1.2; }
+#manifesto-1 .corrido { margin-top: 34px; max-width: 62ch; }
+#manifesto-2 { display: flex; align-items: center; }
+#manifesto-2 .conteudo { padding: 16svh var(--gutter) 18svh 20.8%; width: min(100%, calc(20.8% + 760px)); }
+#manifesto-2 .destaque { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.15; padding-top: 16px; margin-top: 16px; }
+#manifesto-2 .destaque:first-child { margin-top: 0; }
+#manifesto-2 .fecho { margin-top: 30px; font-weight: 600; }
+
+/* metade foto / metade texto */
+.metade { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+.metade .foto-lado { position: relative; overflow: hidden; min-height: 100svh; }
+.metade .foto-lado img { position: sticky; top: 0; width: 100%; height: 100svh; object-fit: cover; }
+.metade .texto-lado { position: relative; padding: 18svh var(--gutter) 14svh; }
+.texto-lado h2 { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.15; margin: 18px 0 26px; }
+.texto-lado .corrido + .corrido { margin-top: 18px; }
+
+/* 4 · OBJETOS */
+#objetos .vert { position: absolute; z-index: 25; left: 2.8%; top: 90svh; transform-origin: 0 0; transform: rotate(-90deg);
+  font-size: clamp(56px, 5.8vw, 84px); line-height: 1; white-space: nowrap; color: var(--marca); }
+#objetos .texto-lado { padding-left: calc(32% + 84px); padding-right: 6%; }
+#objetos h2 { font-size: clamp(22px, 1.8vw, 26px); }
+.objeto { padding-top: 14px; margin-top: 18px; }
+.objeto .corrido { margin-top: 8px; font-size: 17px; }
+#objetos .resumo { margin-top: 34px; font-weight: 600; }
+#objetos .rodape { margin-top: 18px; color: var(--cinza-claro); padding-top: 18px; }
+#objetos .final { margin-top: 26px; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.2; }
+#objetos .linha { height: 100svh; }
+
+/* 5 · TRAJETORIA */
+#workshop, #trajetoria { position: relative; }
+#trajetoria .linha { height: 100svh; }
+#trajetoria .texto-lado { padding-right: 20%; padding-top: 25svh; }
+.tecnicas { margin-top: 34px; padding-top: 16px; color: var(--cinza-claro); line-height: 2; }
+
+/* 6 · PARA QUEM */
+#para-quem { display: flex; align-items: center; }
+#para-quem .conteudo { padding: 18svh var(--gutter) 18svh 20.8%; max-width: calc(20.8% + 980px); }
+#para-quem h2 { font-size: clamp(30px, 3.6vw, 54px); line-height: 1.1; margin-top: 22px; }
+
+/* 7 · GALERIA: mural sem espaco entre as fotos */
+.mural { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 25vw; grid-auto-flow: dense; }
+.mural figure { position: relative; overflow: hidden; }
+.mural figure:first-child, .mural figure:last-child { grid-column: span 2; grid-row: span 2; }
+.mural figure:last-child { grid-column: 3 / span 2; grid-row: 3 / span 2; }
+.mural img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s ease; }
+.mural img.alt { opacity: 0; }
+.mural figure:hover img.alt { opacity: 1; }
+
+/* 8 · VIDEO */
+#video .conteudo { padding: 15svh var(--gutter) 12svh; }
+#video h2 { font-size: clamp(30px, 3.2vw, 46px); }
+.video-caixa { position: relative; margin-top: 34px; width: min(1000px, 100%); aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
+.video-caixa img, .video-caixa iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.play-btn { text-align: left; display: flex; align-items: center; gap: 16px; margin-top: 22px; background: none; border: 0; color: var(--offwhite); cursor: pointer; font: inherit; padding: 6px 0; }
+.play-btn .tri { position: relative; width: 0; height: 0; border-left: 24px solid var(--marca); border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
+.play-btn .tri::before { content: ''; position: absolute; left: -46px; top: -40px; width: 80px; height: 80px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(219,112,130,.55), rgba(219,112,130,0) 65%); animation: playpulsa 2.6s ease-out infinite; }
+@keyframes playpulsa { 0% { transform: scale(.6); opacity: .9; } 70% { transform: scale(1.6); opacity: 0; } 100% { opacity: 0; } }
+#video .linha { height: 100svh; }
+
+/* 9 · CONTATO: logo completo no fim */
+#contato { display: flex; align-items: center; }
+#contato .conteudo { padding: 16svh var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; width: 100%; }
+#contato .logo { width: min(520px, 100%); }
+#contato h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
+#contato .contatos { margin-top: 28px; display: grid; gap: 14px; }
+#contato .contatos a { font-size: clamp(16px, 1.3vw, 20px); text-decoration: none; }
+#contato .contatos a:hover { color: var(--marca); }
+#contato .rodape { margin-top: 48px; color: var(--cinza-claro); }
+
+/* Celular */
+.so-cel { display: none; }
+@media (max-width: 860px) {
+  .so-desk { display: none !important; }
+  .so-cel { display: block; }
+  .idiomas { top: 20px; }
+  .palco { width: 100vw; aspect-ratio: auto; height: 100svh; min-height: 640px; }
+  .palco .foto, .palco .figura { left: -72cqw; top: 62cqw; width: 190cqw; }
+  .palco .bordas { opacity: 1; background: linear-gradient(0deg, rgba(28,28,28,.85), rgba(28,28,28,0) 26%); }
+  .palco .foto { -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%); mask-image: linear-gradient(180deg, transparent, #000 14%); }
+  .palco .nome-gigante { left: 6cqw; top: 30cqw; font-size: 19cqw; }
+  .palco .assina { left: 6cqw; bottom: 7cqw; }
+  .palco .linha .sob { top: calc(var(--cy) + 32px); }
+  .metade { grid-template-columns: 1fr; }
+  .metade .foto-lado { min-height: 0; }
+  .metade .foto-lado img { position: static; height: auto; aspect-ratio: 4 / 5; }
+  .metade .texto-lado { padding: 72px var(--gutter) 80px; }
+  #objetos .metade .foto-lado { order: -1; }
+  #trajetoria .foto-lado { order: -1; }
+  #objetos .vert { position: static; transform: none; font-size: 9.5vw; padding: 0 var(--gutter); margin-top: 64px; }
+  #video h2 { font-size: 6.4vw; }
+  #objetos .texto-lado { padding-left: var(--gutter); padding-right: var(--gutter); padding-top: 24px; }
+  #trajetoria .texto-lado { padding-right: var(--gutter); }
+  #manifesto-1 .conteudo, #manifesto-2 .conteudo, #para-quem .conteudo { padding: 120px var(--gutter) 110px; }
+  .mural { grid-template-columns: 1fr 1fr; grid-auto-rows: 50vw; }
+  .mural figure:last-child { grid-column: span 2; grid-row: span 2; }
+  .mural img.alt { display: none; }
+  #contato .conteudo { grid-template-columns: 1fr; gap: 44px; }
+  .linha.cel-top .sob { top: calc(var(--cy) + 32px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .entra .tr { stroke-dashoffset: 0; } .entra .cabeca, .entra .sob { opacity: 1; }
+  html { scroll-behavior: auto; }
+}
+</style>
 </head>
 <body>
-    <!-- Language Switcher -->
-    <div class="lang-switcher">
-        <span class="lang-option active" onclick="changeLanguage('pt')" id="lang-pt">PT</span>
-        <span class="lang-option" onclick="changeLanguage('en')" id="lang-en">EN</span>
-        <span class="lang-option" onclick="changeLanguage('es')" id="lang-es">ES</span>
+
+<nav class="idiomas rotulo" aria-label="Idioma">
+  <button type="button" data-lang="pt" class="ativo">PT</button>
+  <button type="button" data-lang="en">EN</button>
+  <button type="button" data-lang="es">ES</button>
+</nav>
+
+<main>
+
+<!-- 1 · ABERTURA -->
+<section id="inicio" class="tela" aria-label="CORPO 360°">
+  <div class="palco">
+    <img class="foto" src="tratadas/IMG_0108_duo.jpg" alt="Participante do workshop CORPO 360° segurando uma bolinha de tênis" width="1178" height="971">
+    <div class="luzes" data-n="9"></div>
+    <h1 class="titulo nome-gigante">Corpo<br>360°</h1>
+    <img class="figura" src="tratadas/IMG_0108_duo_fig.webp" alt="" aria-hidden="true" width="1178" height="971">
+    <div class="bordas"></div>
+    <div class="linha entra so-desk">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tr" points="-1,10.67 36.11,9.56"/></svg>
+      <span class="cabeca" style="left:39.86%; top:9.33%"></span>
+      <span class="sob rotulo" style="left:39.86%" data-i18n="rot_inicio">Início</span>
     </div>
-    <div class="custom-cursor" id="cursor"></div>
-    <div id="particles-container"></div>
+    <div class="linha entra so-cel" style="--cy: 7%">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tr" points="101,7.6 58,7.1"/></svg>
+      <span class="cabeca" style="left:50%; top:7%"></span>
+      <span class="sob rotulo" style="left:50%" data-i18n="rot_inicio">Início</span>
+    </div>
+    <div class="assina">
+      <p class="rotulo" data-i18n="hero_subtitle">Metodologia de movimento</p>
+      <p class="rotulo claro" style="margin-top:8px">por <span class="marca-nome">HelenoAr</span></p>
+    </div>
+  </div>
+</section>
 
-    <!-- HERO SECTION -->
-    <section class="relative">
-        <div class="image-hero-container">
-            <img src="Referencias/IMG_0104.jpg" class="image-hero" alt="CORPO 360 Protagonista">
-        </div>
+<!-- 2 · MANIFESTO (texto) -->
+<section id="manifesto-1" class="tela">
+  <img class="mancha" src="marca/mancha-baixo.jpg" alt="" aria-hidden="true">
+  <div class="luzes" data-n="7"></div>
+  <div class="conteudo">
+    <p class="frase p1" data-i18n="manifesto_p1">O CORPO 360° é uma metodologia em desenvolvimento criada por um homem trans. Isso não é detalhe — é o ponto de partida.</p>
+    <p class="corrido" data-i18n="manifesto_p2"></p>
+    <p class="corrido" data-i18n="manifesto_p3"></p>
+  </div>
+</section>
 
-        <div class="absolute top-12 left-12 z-20">
-            <div data-i18n="hero_subtitle" class="text-sm uppercase tracking-[0.4em] olive-text mb-4 font-bold">Metodologia de movimento</div>
-            <h1 data-i18n="hero_title" class="text-monumental animate-heartbeat font-extrabold tracking-tighter leading-none">CORPO<br>360°</h1>
-        </div>
-    </section>
+<!-- 2b · MANIFESTO (as inversoes, com a moldura inteira do CORPO 360°) -->
+<section id="manifesto-2" class="tela">
+  <img class="mancha" src="marca/mancha-dir.jpg" alt="" aria-hidden="true">
+  <div class="luzes" data-n="8"></div>
+  <div class="linha so-desk">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tr" points="71.94,8.78 33.19,-1 -6.74,37.56 20.63,101 58.89,74.22 104.4,89.11 90.49,29.67"/></svg>
+    <span class="cabeca" style="left:88.19%; top:15.56%"></span>
+    <span class="sob rotulo" style="left:88.19%; top:calc(15.56% + 32px)" data-i18n="rot_manifesto">Manifesto</span>
+  </div>
+  <div class="linha so-cel">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tr" points="101,16 84,12.6"/></svg>
+    <span class="cabeca" style="left:78%; top:11.5%"></span>
+    <span class="sob rotulo" style="left:78%; top:calc(11.5% + 32px)" data-i18n="rot_manifesto">Manifesto</span>
+  </div>
+  <div class="conteudo">
+    <p class="frase destaque" data-i18n="manifesto_highlight_1"></p>
+    <p class="frase destaque fio" data-i18n="manifesto_highlight_2"></p>
+    <p class="frase destaque fio" data-i18n="manifesto_highlight_3"></p>
+    <p class="corrido fecho" data-i18n="manifesto_footer"></p>
+  </div>
+</section>
 
-    <!-- MANIFESTO SECTION -->
-    <section class="manifesto-block mb-48">
-        <div class="max-w-4xl">
-            <div class="h-px olive-line w-24 mb-16"></div>
+<!-- 3 · WORKSHOP: foto P&B na metade direita -->
+<section id="workshop">
+  <div class="metade">
+    <div class="texto-lado">
+      <div class="luzes" data-n="5"></div>
+      <div class="conteudo">
+        <p class="rotulo cor" data-i18n="workshop_subtitle">O Workshop</p>
+        <h2 class="frase" data-i18n="workshop_title"></h2>
+        <p class="corrido" data-i18n="workshop_text"></p>
+      </div>
+    </div>
+    <div class="foto-lado"><img class="zoom" src="tratadas/IMG_0111_pb.jpg" alt="Prática do workshop CORPO 360°" loading="lazy"></div>
+  </div>
+</section>
 
-            <div class="space-y-12 text-xl md:text-3xl leading-relaxed font-light">
-                <p data-i18n="manifesto_p1" class="font-bold text-2xl md:text-4xl uppercase tracking-tight">
-                    O CORPO 360° é uma metodologia em desenvolvimento criada por um homem trans. Isso não é detalhe — é o ponto de partida.
-                </p>
+<!-- 4 · OBJETOS: titulo vertical, linha descendo ate a cabeca, foto duotone na metade direita -->
+<section id="objetos" class="tela" style="min-height:0">
+  <div class="vert titulo" data-i18n="objects_subtitle">Os Objetos</div>
+  <div class="linha so-desk">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tr" points="16,-1 16,67.1"/></svg>
+    <span class="cabeca" style="left:16%; top:72.9%"></span>
+    <span class="sob rotulo" style="left:16%; top:calc(72.9% + 32px); width:130px; margin-left:-65px" data-i18n="rot_objetos">Os objetos</span>
+  </div>
+  <div class="metade">
+    <div class="texto-lado">
+      <div class="conteudo">
+        <h2 class="frase" style="margin-top:0" data-i18n="objects_title"></h2>
+        <p class="corrido claro" data-i18n="objects_intro"></p>
+        <div class="objeto fio"><p class="rotulo"><span class="cor">01</span>&nbsp;&nbsp; A bolinha de tênis</p><p class="corrido" data-i18n="objects_item_1"></p></div>
+        <div class="objeto fio"><p class="rotulo"><span class="cor">02</span>&nbsp;&nbsp; A bola de futebol ou vôlei</p><p class="corrido" data-i18n="objects_item_2"></p></div>
+        <div class="objeto fio"><p class="rotulo"><span class="cor">03</span>&nbsp;&nbsp; O bambolê</p><p class="corrido" data-i18n="objects_item_3"></p></div>
+        <p class="corrido resumo" data-i18n="objects_summary"></p>
+        <p class="corrido rodape fio" data-i18n="objects_footer"></p>
+        <p class="frase cor final" data-i18n="objects_final"></p>
+      </div>
+    </div>
+    <div class="foto-lado"><img class="zoom" src="tratadas/IMG_0091_duo.jpg" alt="Bolinha de tênis no ar durante o workshop" loading="lazy" style="object-position:40% 50%"></div>
+  </div>
+</section>
 
-                <p data-i18n="manifesto_p2">
-                    A técnica aqui não funciona como punição. O esforço é real, mas é aproveitado, não desperdiçado. O corpo não luta contra a gravidade: <span class="font-extrabold uppercase">negocia com ela</span>. Não domina o chão: <span class="font-extrabold uppercase">entra em relação com ele</span>. Estar no chão ou de pé são expressões da mesma unidade, não há hierarquia entre os níveis.
-                </p>
+<!-- 5 · TRAJETORIA: foto P&B na metade esquerda, trecho da linha subindo ate a cabeca -->
+<section id="trajetoria">
+  <div class="linha so-desk">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tr" points="101,10.4 61.5,10"/></svg>
+    <span class="cabeca" style="left:58.5%; top:10%"></span>
+    <span class="sob rotulo" style="left:58.5%; top:calc(10% + 32px)" data-i18n="rot_trajetoria">Trajetória</span>
+  </div>
+  <div class="metade">
+    <div class="foto-lado"><img class="zoom" src="tratadas/IMG_0083_pb.jpg" alt="Heleno Carneiro em movimento" loading="lazy"></div>
+    <div class="texto-lado">
+      <div class="conteudo">
+        <p class="rotulo cor" data-i18n="trajectory_subtitle">Trajetória &amp; Síntese</p>
+        <h2 class="frase" data-i18n="trajectory_main_title"></h2>
+        <p class="corrido" data-i18n="trajectory_bio_1"></p>
+        <p class="corrido" data-i18n="trajectory_bio_2"></p>
+        <p class="corrido" style="margin-top:18px; font-weight:600" data-i18n="trajectory_summary"></p>
+        <p class="rotulo tecnicas fio">
+          <span data-i18n="skill_capoeira"></span> · <span data-i18n="skill_ballet"></span> · <span data-i18n="skill_piso_movil"></span> · <span data-i18n="skill_flying_low"></span> · <span data-i18n="skill_contato_impro"></span> · <span data-i18n="skill_suzuki"></span> · <span data-i18n="skill_gyrotonic"></span> · <span data-i18n="skill_viewpoints"></span> · <span data-i18n="skill_alexander"></span> · <span data-i18n="skill_fight_monkey"></span> · <span data-i18n="skill_partnering"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <p data-i18n="manifesto_p3">
-                    A criação começa de fora. Do espaço que não é vazio. Do outro que não é obstáculo. Do objeto que não é acessório. Do jogo que não julga. Antes de olhar para dentro, o CORPO 360° propõe olhar para fora e descobrir que a consciência de si nasce do contato com o que não é você.
-                </p>
+<!-- 6 · PARA QUEM -->
+<section id="para-quem" class="tela">
+  <img class="mancha" src="marca/mancha-topo.jpg" alt="" aria-hidden="true">
+  <div class="luzes" data-n="7"></div>
+  <div class="conteudo">
+    <p class="rotulo cor" data-i18n="target_subtitle">Para quem</p>
+    <h2 class="frase" data-i18n="target_text"></h2>
+  </div>
+</section>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
-                    <p data-i18n="manifesto_highlight_1" class="text-2xl md:text-4xl font-extrabold uppercase leading-none tracking-tighter">
-                        A instabilidade não é corrigida. <br><span class="olive-text">É HABITADA.</span>
-                    </p>
-                    <p data-i18n="manifesto_highlight_2" class="text-2xl md:text-4xl font-extrabold uppercase leading-none tracking-tighter">
-                        O parceiro não é suporte. <br><span class="olive-text">É MATÉRIA VIVA.</span>
-                    </p>
-                </div>
+<!-- 7 · GALERIA: mural sem espaco; P&B e duotone alternados, troca ao passar o mouse -->
+<section id="galeria" aria-label="Fragmentos do movimento">
+  <div class="mural">
+    <figure><img src="tratadas/IMG_0084_pb.jpg" alt="Workshop CORPO 360°, fragmento 1" loading="lazy"><img class="alt" src="tratadas/IMG_0084_duo.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+    <figure><img src="tratadas/IMG_0085_duo.jpg" alt="Workshop CORPO 360°, fragmento 2" loading="lazy"><img class="alt" src="tratadas/IMG_0085_pb.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+    <figure><img src="tratadas/IMG_0088_pb.jpg" alt="Workshop CORPO 360°, fragmento 3" loading="lazy"><img class="alt" src="tratadas/IMG_0088_duo.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+    <figure><img src="tratadas/IMG_0089_duo.jpg" alt="Workshop CORPO 360°, fragmento 4" loading="lazy"><img class="alt" src="tratadas/IMG_0089_pb.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+    <figure><img src="tratadas/IMG_0090_pb.jpg" alt="Workshop CORPO 360°, fragmento 5" loading="lazy"><img class="alt" src="tratadas/IMG_0090_duo.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+    <figure><img src="tratadas/IMG_0091_duo.jpg" alt="Workshop CORPO 360°, fragmento 6" loading="lazy"><img class="alt" src="tratadas/IMG_0091_pb.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+    <figure><img src="tratadas/IMG_0092_pb.jpg" alt="Workshop CORPO 360°, fragmento 7" loading="lazy"><img class="alt" src="tratadas/IMG_0092_duo.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+    <figure><img src="tratadas/IMG_0093_duo.jpg" alt="Workshop CORPO 360°, fragmento 8" loading="lazy"><img class="alt" src="tratadas/IMG_0093_pb.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+    <figure><img src="tratadas/IMG_0097_pb.jpg" alt="Workshop CORPO 360°, fragmento 9" loading="lazy"><img class="alt" src="tratadas/IMG_0097_duo.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+    <figure><img src="tratadas/IMG_0099_duo.jpg" alt="Workshop CORPO 360°, fragmento 10" loading="lazy"><img class="alt" src="tratadas/IMG_0099_pb.jpg" alt="" aria-hidden="true" loading="lazy"></figure>
+  </div>
+</section>
 
-                <p data-i18n="manifesto_highlight_3" class="text-2xl md:text-4xl font-extrabold uppercase leading-none tracking-tighter">
-                    O espaço não é vazio. <span class="olive-text">É SUPERFÍCIE de CONTATO.</span>
-                </p>
+<!-- 8 · VIDEO -->
+<section id="video" class="tela">
+  <img class="mancha" src="marca/mancha-esq.jpg" alt="" aria-hidden="true" style="opacity:.8">
+  <div class="luzes" data-n="6"></div>
+  <div class="linha so-desk">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tr" points="101,70.3 90.49,29.67"/></svg>
+    <span class="cabeca" style="left:88.19%; top:15.56%"></span>
+    <span class="sob rotulo" style="left:88.19%; top:calc(15.56% + 32px)" data-i18n="rot_video">Vídeo</span>
+  </div>
+  <div class="conteudo">
+    <h2 class="titulo" data-i18n="video_title">A Materialização</h2>
+    <div class="video-caixa" id="video-caixa">
+      <img src="tratadas/IMG_0113_pb.jpg" alt="" loading="lazy" style="object-position:50% 40%">
+    </div>
+    <button type="button" class="play-btn" id="play"><span class="tri" aria-hidden="true"></span><span class="rotulo" data-i18n="video_hint">Clique para ouvir e sentir o movimento</span></button>
+  </div>
+</section>
 
-                <p data-i18n="manifesto_footer" class="text-xl md:text-2xl font-bold border-l-4 olive-line pl-6 py-2">
-                    Essa inversão não é só técnica. É filosófica. E muda tudo.
-                </p>
-            </div>
-        </div>
-    </section>
+<!-- 9 · CONTATO: logo completo no fim -->
+<footer id="contato" class="tela">
+  <img class="mancha" src="marca/mancha-baixo.jpg" alt="" aria-hidden="true" style="opacity:.7">
+  <div class="luzes" data-n="6"></div>
+  <div class="conteudo">
+    <img class="logo" src="marca/corpo360-escuro.svg" alt="CORPO 360°" width="520">
+    <div>
+      <h3 class="frase" data-i18n="footer_title">Interessado no workshop?</h3>
+      <div class="contatos rotulo">
+        <a href="mailto:helenocarneiro.art@gmail.com">helenocarneiro.art@gmail.com</a>
+        <a href="https://wa.me/5531996862968">+55 31 996862968</a>
+      </div>
+      <p class="rotulo rodape">CORPO 360° © 2026 · por <span class="marca-nome">HelenoAr</span></p>
+    </div>
+  </div>
+</footer>
 
-    <!-- CONTENT SECTION 1: O QUE É -->
-    <section class="px-8 py-20 max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-            <div class="space-y-8">
-                <div data-i18n="workshop_subtitle" class="text-sm uppercase tracking-widest olive-text font-bold">O Workshop</div>
-                <h2 data-i18n="workshop_title" class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">Movimento como estado permanente de relação.</h2>
-                <p data-i18n="workshop_text" class="text-lg opacity-80 leading-relaxed">
-                    CORPO 360° é um workshop para artistas do corpo que explora o movimento como estado permanente de relação. Através de floorwork, improvisação, partnering e ativação espacial, o corpo aprende que a instabilidade não é um problema a resolver — é o lugar onde tudo acontece. Quando tudo é matéria, quando tudo é superfície de contato, o chão e o espaço se tornam apenas outro corpo em relação.
-                </p>
-            </div>
-            <div class="relative">
-                <img src="Referencias/IMG_0111.jpg" class="w-full h-[600px] object-cover shadow-2xl" alt="CORPO 360 Prática">
-            </div>
-        </div>
-    </section>
+</main>
 
-    <!-- OS OBJETOS SECTION -->
-    <section class="px-8 py-32 max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-            <div class="lg:col-span-5 space-y-8">
-                <div data-i18n="objects_subtitle" class="text-sm uppercase tracking-widest olive-text font-bold">Os Objetos</div>
-                <h2 data-i18n="objects_title" class="text-4xl md:text-6xl font-extrabold leading-none tracking-tighter">
-                    O objeto não é acessório. <br><span class="olive-text">É um corpo no espaço.</span>
-                </h2>
-                <p data-i18n="objects_intro" class="text-xl opacity-80 leading-relaxed font-light">
-                    Três objetos circulares. Nenhum deles é neutro.
-                </p>
-            </div>
-            <div class="lg:col-span-7 space-y-16">
-                <div class="group">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-3 h-3 rounded-full bg-[var(--yellow-ball)]"></div>
-                        <h3 class="text-2xl font-extrabold uppercase tracking-tight">A bolinha de tênis</h3>
-                    </div>
-                    <p data-i18n="objects_item_1" class="text-lg opacity-70 leading-relaxed border-l-2 border-gray-800 pl-6 group-hover:border-[var(--olive-accent)] transition-colors">
-                        Cria um laço de atenção no espaço. Ela prova que existe relação mesmo sem toque — quem lança, quem recebe, quem observa: todos já estão em contato antes de qualquer movimento. Ela é pequena, mas o campo de tensão que ela abre é enorme.
-                    </p>
-                </div>
-                <div class="group">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-3 h-3 rounded-full bg-[var(--olive-accent)]"></div>
-                        <h3 class="text-2xl font-extrabold uppercase tracking-tight">A bola de futebol ou vôlei</h3>
-                    </div>
-                    <p data-i18n="objects_item_2" class="text-lg opacity-70 leading-relaxed border-l-2 border-gray-800 pl-6 group-hover:border-[var(--olive-accent)] transition-colors">
-                        Chega com outro peso, outra inércia, outro tempo. O corpo precisa se reorganizar inteiro para recebê-la. Não é um ajuste técnico — é uma negociação de presença. Ela lembra que o mundo exterior tem massa, e que dançar é também aprender a responder ao que pesa.
-                    </p>
-                </div>
-                <div class="group">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-3 h-3 rounded-full bg-[var(--off-white)]"></div>
-                        <h3 class="text-2xl font-extrabold uppercase tracking-tight">O bambolê</h3>
-                    </div>
-                    <p data-i18n="objects_item_3" class="text-lg opacity-70 leading-relaxed border-l-2 border-gray-800 pl-6 group-hover:border-[var(--olive-accent)] transition-colors">
-                        Envolve. Ele transforma o ar em superfície, o espaço invisível em matéria tangível. Dentro dele, ao redor dele, em oposição a ele — o corpo descobre que a resistência que sempre esteve ali pode ser habitada, não evitada.
-                    </p>
-                </div>
-                <div class="pt-8 space-y-6">
-                    <p data-i18n="objects_summary" class="text-xl font-bold leading-relaxed">
-                        Os três são circulares porque a esfera não tem hierarquia de superfícies. Ela não tem frente nem costas. Ela exige atenção em todas as direções — e é exatamente isso que o CORPO 360° propõe para o corpo humano.
-                    </p>
-                    <p data-i18n="objects_footer" class="text-lg opacity-60 italic leading-relaxed border-t border-gray-900 pt-6">
-                        O objeto entra no espaço como um outro corpo. Ele tem peso, forma e presença. Ele não pede que você pense — ele exige que você responda. E ao exigir resposta, ele ativa o que nenhuma instrução verbal consegue ativar sozinha: a consciência de si que nasce do contato com o que não é você.
-                    </p>
-                    <p data-i18n="objects_final" class="text-2xl font-extrabold uppercase tracking-tighter olive-text">
-                        A criação não começa por dentro. Começa no momento em que o objeto chega.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- CONTENT SECTION 2: TRAJETÓRIA -->
-    <section class="px-8 py-20 max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-            <div class="order-2 md:order-1 relative">
-                <img src="Referencias/IMG_0083.jpg" class="w-full h-[600px] object-cover shadow-2xl" alt="CORPO 360 Trajetória">
-            </div>
-            <div class="order-1 md:order-2 space-y-8">
-                <div data-i18n="trajectory_subtitle" class="text-sm uppercase tracking-widest olive-text font-bold">Trajetória & Síntese</div>
-                <h2 data-i18n="trajectory_main_title" class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">A síntese de múltiplas linguagens.</h2>
-
-                <div class="space-y-6 text-lg opacity-80 leading-relaxed">
-                    <p data-i18n="trajectory_bio_1">
-                        O workshop CORPO 360° nasce da trajetória do artista da dança Heleno Carneiro. Desde a infância, a prática da capoeira e as primeiras aulas de dança contemporânea no projeto sociocultural Quik Cidadania abriram caminhos para perceber o corpo como matéria em movimento. A formação em Teatro acrescentou à pesquisa as dimensões da expressividade e da presença performativa. O contato com o Gyrotonic aprofundou a compreensão de fluxos, espirais e alinhamentos internos. A passagem pelo Ballet Jovem Minas Gerais — onde também se formou em Ballet Clássico — trouxe versatilidade técnica.
-                    </p>
-                    <p data-i18n="trajectory_bio_2">
-                        O estudo de floorwork e da técnica Piso Movil na Colômbia, com Luisa Camacho, Xezar Garcia, Yenser Pinilla e Ingrid Londoño, expandiu a percepção do corpo e do espaço como matérias móveis. Residências em Técnicas MMS, Técnica Alexander, Contato Improvisação e Fight Monkey reforçaram a escuta ativa e os fundamentos técnicos. Na Europa, experiências com Flying Low e técnicas de chão com Helder Seabra e Amarnah Ufuoma Cleopatra, vivências com Botis Seva e Far From The Norm, e Marcos Morau na GöteborgsOperans Danskompani, além de passagens por companhias como Tanz Kassel, Theater Heidelberg e Lenka Vagnarova & Company aprofundaram a compreensão de fisicalidades diversas. Residências em Viewpoints e Método Suzuki, com Luciana Brandão e Bya Braga, abriram olhares sobre composição espacial. O trabalho com partnering — em residências com Patricia Kuypers, Franck Beaubois e Lali Ayguadé — consolidou a percepção da relação física entre corpos.
-                    </p>
-                    <p data-i18n="trajectory_summary" class="font-bold text-white">Todas essas experiências se entrelaçam no CORPO 360°.</p>
-                </div>
-
-                <div class="pt-8">
-                    <div class="flex flex-wrap gap-3">
-                        <span data-i18n="skill_capoeira" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Capoeira</span>
-                        <span data-i18n="skill_ballet" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Ballet Clássico</span>
-                        <span data-i18n="skill_piso_movil" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Piso Movil</span>
-                        <span data-i18n="skill_flying_low" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Flying Low</span>
-                        <span data-i18n="skill_contato_impro" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Contato Improvisação</span>
-                        <span data-i18n="skill_suzuki" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Método Suzuki</span>
-                        <span data-i18n="skill_gyrotonic" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Gyrotonic</span>
-                        <span data-i18n="skill_viewpoints" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Viewpoints</span>
-                        <span data-i18n="skill_alexander" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Técnica Alexander</span>
-                        <span data-i18n="skill_fight_monkey" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Fight Monkey</span>
-                        <span data-i18n="skill_partnering" class="px-4 py-2 border border-gray-700 text-xs uppercase tracking-wider opacity-80">Partnering</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PARA QUEM SECTION -->
-    <section class="px-8 py-20 text-center max-w-4xl mx-auto">
-        <div data-i18n="target_subtitle" class="text-sm uppercase tracking-widest olive-text font-bold mb-6">Para quem</div>
-        <h2 data-i18n="target_text" class="text-3xl md:text-5xl font-extrabold leading-tight">
-            Para dançarinos, performers, atores, artistas — e qualquer pessoa que queira mover com mais verdade.
-        </h2>
-    </section>
-
-    <!-- GALLERY SECTION: Fragmentos do Movimento -->
-    <section class="gallery-container">
-        <div class="gallery-grid">
-            <div class="gallery-item img-large">
-                <img src="Referencias/IMG_0084.jpg" alt="Movimento 1">
-            </div>
-            <div class="gallery-item img-tall">
-                <img src="Referencias/IMG_0085.jpg" alt="Movimento 2">
-            </div>
-            <div class="gallery-item img-standard">
-                <img src="Referencias/IMG_0088.jpg" alt="Movimento 3">
-            </div>
-            <div class="gallery-item img-wide">
-                <img src="Referencias/IMG_0089.jpg" alt="Movimento 4">
-            </div>
-            <div class="gallery-item img-standard">
-                <img src="Referencias/IMG_0090.jpg" alt="Movimento 5">
-            </div>
-            <div class="gallery-item img-standard">
-                <img src="Referencias/IMG_0091.jpg" alt="Movimento 6">
-            </div>
-            <div class="gallery-item img-tall">
-                <img src="Referencias/IMG_0092.jpg" alt="Movimento 7">
-            </div>
-            <div class="gallery-item img-large">
-                <img src="Referencias/IMG_0093.jpg" alt="Movimento 8">
-            </div>
-            <div class="gallery-item img-standard">
-                <img src="Referencias/IMG_0097.jpg" alt="Movimento 9">
-            </div>
-            <div class="gallery-item img-wide">
-                <img src="Referencias/IMG_0099.jpg" alt="Movimento 10">
-            </div>
-        </div>
-    </section>
-
-    <!-- VIDEO SECTION -->
-
-    <section class="video-section">
-        <div class="text-center mb-12">
-            <h2 data-i18n="video_title" class="text-4xl md:text-6xl font-extrabold uppercase tracking-tighter mb-4">A Materialização</h2>
-            <div class="h-px olive-line w-24 mx-auto"></div>
-        </div>
-
-        <div class="video-container" id="main-video-container">
-            <div class="video-overlay" id="video-overlay" onclick="playMainVideo()">
-                <div class="play-button">
-                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </div>
-                <span data-i18n="video_hint" class="video-hint">Clique para ouvir e sentir o movimento</span>
-            </div>
-            <div id="youtube-player-container" class="hidden w-full h-full">
-                <iframe
-                    id="main-video"
-                    class="w-full h-full object-cover"
-                    src="https://www.youtube.com/embed/feqpKLSLH58?enablejsapi=1&autoplay=0&controls=0&rel=0&showinfo=0&modestbranding=1"
-                    title="YouTube video player"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER / CONTACT -->
-    <footer class="px-8 py-20 bg-black text-center border-t border-gray-900">
-        <div class="h-px olive-line w-24 mx-auto mb-12"></div>
-        <h3 data-i18n="footer_title" class="text-3xl font-extrabold mb-8">Interessado no workshop?</h3>
-        <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 text-xl font-medium">
-            <a href="mailto:helenocarneiro.art@gmail.com" class="olive-text hover:underline transition-all">
-                helenocarneiro.art@gmail.com
-            </a>
-            <a href="https://wa.me/5531996862968" class="olive-text hover:underline transition-all">
-                +55 31 996862968
-            </a>
-        </div>
-        <div class="mt-24 text-[10px] uppercase tracking-[0.5em] opacity-30">
-            CORPO 360° &copy; 2026
-        </div>
-    </footer>
-
-    <div class="custom-cursor" id="cursor"></div>
-    <div id="particles-container"></div>
-
-    <script>
-        // Translation System
-        const translations = {
+<script>
+const translations = {
             pt: {
                 hero_title: 'CORPO<br>360°',
                 hero_subtitle: 'Metodologia de movimento',
                 manifesto_p1: 'O CORPO 360° é uma metodologia em desenvolvimento criada por um homem trans. Isso não é detalhe — é o ponto de partida.',
-                manifesto_p2: 'A técnica aqui não funciona como punição. O esforço é real, mas é aproveitado, não desperdiçado. O corpo não luta contra a gravidade: <span class="font-extrabold uppercase">negocia com ela</span>. Não domina o chão: <span class="font-extrabold uppercase">entra em relação com ele</span>. Estar no chão ou de pé são expressões da mesma unidade, não há hierarquia entre os níveis.',
+                manifesto_p2: 'A técnica aqui não funciona como punição. O esforço é real, mas é aproveitado, não desperdiçado. O corpo não luta contra a gravidade: <span class="forte">negocia com ela</span>. Não domina o chão: <span class="forte">entra em relação com ele</span>. Estar no chão ou de pé são expressões da mesma unidade, não há hierarquia entre os níveis.',
                 manifesto_p3: 'A criação começa de fora. Do espaço que não é vazio. Do outro que não é obstáculo. Do objeto que não é acessório. Do jogo que não julga. Antes de olhar para dentro, o CORPO 360° propõe olhar para fora e descobrir que a consciência de si nasce do contato com o que não é você.',
-                manifesto_highlight_1: 'A instabilidade não é corrigida. <br><span class="olive-text">É HABITADA.</span>',
-                manifesto_highlight_2: 'O parceiro não é suporte. <br><span class="olive-text">É MATÉRIA VIVA.</span>',
-                manifesto_highlight_3: 'O espaço não é vazio. <span class="olive-text">É SUPERFÍCIE de CONTATO.</span>',
+                manifesto_highlight_1: 'A instabilidade não é corrigida. <br><span class="cor">É HABITADA.</span>',
+                manifesto_highlight_2: 'O parceiro não é suporte. <br><span class="cor">É MATÉRIA VIVA.</span>',
+                manifesto_highlight_3: 'O espaço não é vazio. <span class="cor">É SUPERFÍCIE de CONTATO.</span>',
                 manifesto_footer: 'Essa inversão não é só técnica. É filosófica. E muda tudo.',
                 workshop_subtitle: 'O Workshop',
                 workshop_title: 'Movimento como estado permanente de relação.',
                 workshop_text: 'CORPO 360° é um workshop para artistas do corpo que explora o movimento como estado permanente de relação. Através de floorwork, improvisação, partnering e ativação espacial, o corpo aprende que a instabilidade não é um problema a resolver — é o lugar onde tudo acontece. Quando tudo é matéria, quando tudo é superfície de contato, o chão e o espaço se tornam apenas outro corpo em relação.',
                 objects_subtitle: 'Os Objetos',
-                objects_title: 'O objeto não é acessório. <br><span class="olive-text">É um corpo no espaço.</span>',
+                objects_title: 'O objeto não é acessório. <br><span class="cor">É um corpo no espaço.</span>',
                 objects_intro: 'Três objetos circulares. Nenhum deles é neutro.',
                 objects_item_1: 'Cria um laço de atenção no espaço. Ela prova que existe relação mesmo sem toque — quem lança, quem recebe, quem observa: todos já estão em contato antes de qualquer movimento. Ela é pequena, mas o campo de tensão que ela abre é enorme.',
                 objects_item_2: 'Chega com outro peso, outra inércia, outro tempo. O corpo precisa se reorganizar inteiro para recebê-la. Não é um ajuste técnico — é uma negociação de presença. Ela lembra que o mundo exterior tem massa, e que dançar é também aprender a responder ao que pesa.',
@@ -558,17 +451,17 @@
                 hero_title: 'BODY<br>360°',
                 hero_subtitle: 'Movement Methodology',
                 manifesto_p1: 'BODY 360° is a developing methodology created by a trans man. This is not a detail — it is the starting point.',
-                manifesto_p2: 'Technique here does not function as punishment. The effort is real, but it is utilized, not wasted. The body does not fight gravity: <span class="font-extrabold uppercase">it negotiates with it</span>. It does not dominate the floor: <span class="font-extrabold uppercase">it enters into a relationship with it</span>. Being on the floor or standing are expressions of the same unity; there is no hierarchy between levels.',
+                manifesto_p2: 'Technique here does not function as punishment. The effort is real, but it is utilized, not wasted. The body does not fight gravity: <span class="forte">it negotiates with it</span>. It does not dominate the floor: <span class="forte">it enters into a relationship with it</span>. Being on the floor or standing are expressions of the same unity; there is no hierarchy between levels.',
                 manifesto_p3: 'Creation begins from the outside. From a space that is not empty. From the other who is not an obstacle. From the object that is not an accessory. From the game that does not judge. Before looking inward, BODY 360° proposes looking outward and discovering that self-awareness is born from contact with what is not you.',
-                manifesto_highlight_1: 'Instability is not corrected. <br><span class="olive-text">IT IS INHABITED.</span>',
-                manifesto_highlight_2: 'The partner is not support. <br><span class="olive-text">IT\'S LIVING MATTER.</span>',
-                manifesto_highlight_3: 'Space is not empty. <span class="olive-text">CONTACT SURFACE.</span>',
+                manifesto_highlight_1: 'Instability is not corrected. <br><span class="cor">IT IS INHABITED.</span>',
+                manifesto_highlight_2: 'The partner is not support. <br><span class="cor">IT\'S LIVING MATTER.</span>',
+                manifesto_highlight_3: 'Space is not empty. <span class="cor">CONTACT SURFACE.</span>',
                 manifesto_footer: 'This inversion isn\'t just technical. It is philosophical. And it changes everything.',
                 workshop_subtitle: 'The Workshop',
                 workshop_title: 'Movement as a permanent state of relation.',
                 workshop_text: 'BODY 360° is a workshop for body artists that explores movement as a permanent state of relation. Through floorwork, improvisation, partnering, and spatial activation, the body learns that instability is not a problem to be solved — it is the place where everything happens. When everything is matter, when everything is a contact surface, the floor and space become just another body in relation.',
                 objects_subtitle: 'The Objects',
-                objects_title: 'The object is not an accessory. <br><span class="olive-text">It is a body in space.</span>',
+                objects_title: 'The object is not an accessory. <br><span class="cor">It is a body in space.</span>',
                 objects_intro: 'Three circular objects. None of them is neutral.',
                 objects_item_1: 'Creates a loop of attention in space. It proves that relation exists even without touch — whoever throws, whoever receives, whoever observes: all are already in contact before any movement. It is small, but the field of tension it opens is enormous.',
                 objects_item_2: 'Arrives with another weight, another inertia, another time. The body needs to reorganize entirely to receive it. It is not a technical adjustment — it is a negotiation of presence. It reminds us that the outside world has mass, and that dancing is also learning to respond to what weighs.',
@@ -603,17 +496,17 @@
                 hero_title: 'CUERPO<br>360°',
                 hero_subtitle: 'Metodología del movimiento',
                 manifesto_p1: 'CUERPO 360° es una metodología en desarrollo creada por un hombre trans. Esto no es un detalle — es el punto de partida.',
-                manifesto_p2: 'La técnica aquí no funciona como castigo. El esfuerzo es real, pero se aprovecha, no se desperdicia. El cuerpo no lucha contra la gravedad: <span class="font-extrabold uppercase">negocia con ella</span>. No domina el suelo: <span class="font-extrabold uppercase">entra en relación con él</span>. Estar en el suelo o de pie son expresiones de la misma unidad, no hay jerarquía entre los niveles.',
+                manifesto_p2: 'La técnica aquí no funciona como castigo. El esfuerzo es real, pero se aprovecha, no se desperdicia. El cuerpo no lucha contra la gravedad: <span class="forte">negocia con ella</span>. No domina el suelo: <span class="forte">entra en relación con él</span>. Estar en el suelo o de pie son expresiones de la misma unidad, no hay jerarquía entre los niveles.',
                 manifesto_p3: 'La creación comienza desde fuera. Del espacio que no está vacío. Del otro que no es un obstáculo. Del objeto que no es un accesorio. Del juego que no juzga. Antes de mirar hacia adentro, CUERPO 360° propone mirar hacia fuera y descubrir que la conciencia de sí nace del contacto con lo que no eres tú.',
-                manifesto_highlight_1: 'La inestabilidad no se corrige. <br><span class="olive-text">SE HABITA.</span>',
-                manifesto_highlight_2: 'El compañero no es soporte. <br><span class="olive-text">ES MATERIA VIVA.</span>',
-                manifesto_highlight_3: 'El espacio no está vacío. <span class="olive-text">SUPERFICIE de CONTACTO.</span>',
+                manifesto_highlight_1: 'La inestabilidad no se corrige. <br><span class="cor">SE HABITA.</span>',
+                manifesto_highlight_2: 'El compañero no es soporte. <br><span class="cor">ES MATERIA VIVA.</span>',
+                manifesto_highlight_3: 'El espacio no está vacío. <span class="cor">SUPERFICIE de CONTACTO.</span>',
                 manifesto_footer: 'Esta inversión no es solo técnica. Es filosófica. Y lo cambia todo.',
                 workshop_subtitle: 'El Workshop',
                 workshop_title: 'Movimiento como estado permanente de relación.',
                 workshop_text: 'CUERPO 360° es un workshop para artistas del cuerpo que explora el movimiento como estado permanente de relación. A través de floorwork, improvisación, partnering y activación espacial, el cuerpo aprende que la inestabilidad no es un problema a resolver — es el lugar donde todo sucede. Cuando todo es materia, cuando todo es superficie de contacto, el suelo y el espacio se convierten en otro cuerpo en relación.',
                 objects_subtitle: 'Los Objetos',
-                objects_title: 'El objeto no es accesorio. <br><span class="olive-text">Es un cuerpo en el espacio.</span>',
+                objects_title: 'El objeto no es accesorio. <br><span class="cor">Es un cuerpo en el espacio.</span>',
                 objects_intro: 'Tres objetos circulares. Ninguno de ellos es neutro.',
                 objects_item_1: 'Crea un lazo de atención en el espacio. Prueba que existe relación incluso sin tacto — quien lanza, quien recibe, quien observa: todos ya están en contacto antes de cualquier movimiento. Es pequeña, pero el campo de tensión que abre es enorme.',
                 objects_item_2: 'Llega con otro peso, otra inercia, otro tiempo. El cuerpo necesita reorganizarse entero para recibirla. No es un ajuste técnico — es una negociación de presencia. Recuerda que el mundo exterior tiene masa, y que danzar es también aprender a responder a lo que pesa.',
@@ -646,140 +539,59 @@
             }
         };
 
-        function changeLanguage(lang) {
-            localStorage.setItem('preferredLang', lang);
+const extras = {
+  pt: { rot_inicio: 'Início', rot_manifesto: 'Manifesto', rot_objetos: 'Os objetos', rot_trajetoria: 'Trajetória', rot_video: 'Vídeo' },
+  en: { rot_inicio: 'Start', rot_manifesto: 'Manifesto', rot_objetos: 'The objects', rot_trajetoria: 'Trajectory', rot_video: 'Video' },
+  es: { rot_inicio: 'Inicio', rot_manifesto: 'Manifiesto', rot_objetos: 'Los objetos', rot_trajetoria: 'Trayectoria', rot_video: 'Video' }
+};
+for (const l in extras) Object.assign(translations[l], extras[l]);
 
-            document.querySelectorAll('.lang-option').forEach(opt => {
-                opt.classList.remove('active');
-                if (opt.id === `lang-${lang}`) opt.classList.add('active');
-            });
+function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
-            const translatableElements = document.querySelectorAll('[data-i18n]');
-            translatableElements.forEach(el => {
-                el.style.transition = 'opacity 0.3s ease';
-                el.style.opacity = '0';
-            });
+function changeLanguage(lang) {
+  if (!translations[lang]) lang = 'pt';
+  guardar('preferredLang', lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.idiomas button').forEach(b => b.classList.toggle('ativo', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const t = translations[lang][el.getAttribute('data-i18n')];
+    if (t) el.innerHTML = t;
+  });
+}
+document.querySelectorAll('.idiomas button').forEach(b => b.addEventListener('click', () => changeLanguage(b.dataset.lang)));
+changeLanguage(ler('preferredLang') || 'pt');
 
-            setTimeout(() => {
-                translatableElements.forEach(el => {
-                    const key = el.getAttribute('data-i18n');
-                    const translation = translations[lang][key];
+// Video: o poster vira o player do YouTube ao clicar
+document.getElementById('play').addEventListener('click', () => {
+  const caixa = document.getElementById('video-caixa');
+  if (caixa.querySelector('iframe')) return;
+  caixa.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/feqpKLSLH58?autoplay=1&rel=0&modestbranding=1" title="A Materialização" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+});
 
-                    if (translation) {
-                        el.innerHTML = translation;
-                        el.style.opacity = '1';
-                    }
-                });
-            }, 300);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('preferredLang') || 'pt';
-            changeLanguage(savedLang);
-        });
-
-        // Custom Cursor Implementation
-        const cursor = document.getElementById('cursor');
-
-
-        // Position update with requestAnimationFrame for smoothness
-        let mouseX = 0, mouseY = 0;
-        let cursorX = 0, cursorY = 0;
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-
-        function animateCursor() {
-            // Lerp (Linear Interpolation) for a slightly "lazy" and organic follow effect
-            cursorX += (mouseX - cursorX) * 0.2;
-            cursorY += (mouseY - cursorY) * 0.2;
-
-            cursor.style.left = cursorX + 'px';
-            cursor.style.top = cursorY + 'px';
-
-            requestAnimationFrame(animateCursor);
-        }
-        animateCursor();
-
-        // Hover effect for clickable elements
-        const clickables = document.querySelectorAll('a, button, .nav-tab, .gallery-item');
-        clickables.forEach(el => {
-            el.addEventListener('mouseover', () => cursor.classList.add('cursor-hover'));
-            el.addEventListener('mouseout', () => cursor.classList.remove('cursor-hover'));
-        });
-
-
-        // Click effect (Compression)
-        window.addEventListener('mousedown', () => cursor.classList.add('cursor-active'));
-        window.addEventListener('mouseup', () => cursor.classList.remove('cursor-active'));
-
-        // Main Video Logic
-        function playMainVideo() {
-            const overlay = document.getElementById('video-overlay');
-            const playerContainer = document.getElementById('youtube-player-container');
-            const iframe = document.getElementById('main-video');
-
-            overlay.style.opacity = '0';
-            setTimeout(() => {
-                overlay.style.display = 'none';
-            }, 600);
-
-            playerContainer.classList.remove('hidden');
-            // Força o autoplay ao atualizar o src com o parâmetro autoplay=1
-            const currentSrc = iframe.src;
-            if (!currentSrc.includes('autoplay=1')) {
-                iframe.src = currentSrc + '&autoplay=1';
-            }
-        }
-
-        // YouTube handles its own click events inside the iframe.
-        // We don't need a custom click listener for play/pause anymore.
-
-        // Reset video and overlay when ended
-        // Since it's a YouTube iframe, the 'ended' event requires the YouTube IFrame API.
-        // For this landing page, the video remains active after playing.
-
-        // Background Particles Implementation
-        const container = document.getElementById('particles-container');
-        const particleCount = 15;
-
-        for (let i = 0; i < particleCount; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'bg-particle';
-
-            const size = Math.random() * 60 + 20; // 20px to 80px
-            particle.style.width = `${size}px`;
-            particle.style.height = `${size}px`;
-
-            resetParticle(particle);
-            container.appendChild(particle);
-            animateParticle(particle);
-        }
-
-        function resetParticle(p) {
-            p.style.left = Math.random() * window.innerWidth + 'px';
-            p.style.top = Math.random() * window.innerHeight + 'px';
-            p.style.opacity = Math.random() * 0.3 + 0.1;
-        }
-
-        function animateParticle(p) {
-            const duration = Math.random() * 20000 + 10000; // 10s to 30s
-            const targetX = Math.random() * window.innerWidth;
-            const targetY = Math.random() * window.innerHeight;
-
-            p.animate([
-                { left: p.style.left, top: p.style.top },
-                { left: `${targetX}px`, top: `${targetY}px` }
-            ], {
-                duration: duration,
-                iterations: Infinity,
-                direction: 'alternate',
-                easing: 'linear'
-            });
-        }
-    </script>
-
+// Luzes que pulsam (diretriz 9.4): cada uma no seu tempo, devagar
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647, (seed - 1) / 2147483646);
+  const cel = matchMedia('(max-width: 860px)').matches;
+  document.querySelectorAll('.luzes').forEach(box => {
+    const n = cel ? Math.ceil(+box.dataset.n / 2) : +box.dataset.n;
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement('div'); b.className = 'luz';
+      const size = (cel ? 70 : 90) + r() * (cel ? 150 : 220);
+      b.style.width = b.style.height = size + 'px';
+      b.style.left = 'calc(' + (r() * 100).toFixed(1) + '% - ' + (size / 2) + 'px)';
+      b.style.top = 'calc(' + (r() * 100).toFixed(1) + '% - ' + (size / 2) + 'px)';
+      b.style.setProperty('--dx', ((r() - .5) * 240) + 'px');
+      b.style.setProperty('--dy', ((r() - .5) * 180) + 'px');
+      b.style.setProperty('--d', (30 + r() * 20) + 's');
+      b.style.setProperty('--b', (4.5 + r() * 3) + 's');
+      b.style.setProperty('--atraso', (-r() * 20) + 's');
+      const o = .14 + r() * .2; b.style.setProperty('--o', o); b.style.opacity = o;
+      box.appendChild(b);
+    }
+  });
+})();
+</script>
 </body>
 </html>
