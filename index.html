@@ -46,7 +46,7 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 /* Tela */
 .tela { position: relative; min-height: 100svh; overflow: hidden; }
 .cheia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.mancha { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; animation: deriva 28s ease-in-out infinite alternate; pointer-events: none; }
+.mancha { position: absolute; inset: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; animation: deriva 28s ease-in-out infinite alternate; pointer-events: none; }
 @keyframes deriva { from { transform: translate(0,0) scale(1); } to { transform: translate(-2.5%,1.5%) scale(1.04); } }
 .zoom { animation: zoom 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
 @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.05); } }
@@ -82,17 +82,16 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 .conteudo { position: relative; z-index: 30; }
 
 /* 1 · ABERTURA: palco de proporcao fixa, para o titulo ficar sempre no mesmo lugar em relacao a figura */
-#inicio { min-height: 0; display: flex; justify-content: center; background: var(--grafite); }
-.palco { position: relative; width: min(100vw, 160svh); aspect-ratio: 16 / 10; container-type: inline-size; overflow: hidden; }
+/* a cena 16:10 cobre a tela inteira (como object-fit: cover), sem faixas nas laterais; o excesso sai mais pela direita */
+#inicio { --pw: max(100vw, 160svh); height: 100svh; min-height: 560px; background: var(--grafite); }
+.palco { position: absolute; top: 0; left: calc((100vw - var(--pw)) * .3); width: var(--pw); aspect-ratio: 16 / 10; container-type: inline-size; overflow: hidden; }
 .palco .foto, .palco .figura { position: absolute; left: 0; top: -4.17cqw; width: 100cqw; height: auto; max-width: none; }
 .palco .foto { z-index: 1; }
 .palco .figura { z-index: 10; }
 .palco .nome-gigante { position: absolute; z-index: 5; left: 6.67cqw; top: 11.8cqw; font-size: 12.22cqw; line-height: 1.05; white-space: nowrap; color: var(--marca); }
-.palco .bordas { position: absolute; inset: 0; z-index: 11; pointer-events: none;
-  background: linear-gradient(90deg, var(--grafite), rgba(28,28,28,0) 3%, rgba(28,28,28,0) 97%, var(--grafite)); opacity: 0; }
-@media (min-aspect-ratio: 1601/1000) { .palco .bordas { opacity: 1; } }
-.palco .assina { position: absolute; z-index: 30; left: 7.64cqw; bottom: 4.17cqw; }
-.palco .assina .rotulo:first-child { font-size: clamp(14px, 1.11cqw, 18px); }
+.palco .bordas { display: none; }
+.assina { position: absolute; z-index: 30; left: calc((100vw - var(--pw)) * .3 + var(--pw) * .0764); bottom: clamp(28px, 4.17vw, 80px); }
+.assina .rotulo:first-child { font-size: clamp(14px, 1.11vw, 18px); }
 .palco .linha .sob { top: calc(9.33% + 32px); }
 
 /* 2 · MANIFESTO */
@@ -173,12 +172,13 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
   .so-desk { display: none !important; }
   .so-cel { display: block; }
   .idiomas { top: 20px; }
-  .palco { width: 100vw; aspect-ratio: auto; height: 100svh; min-height: 640px; }
+  #inicio { min-height: 640px; }
+  .palco { left: 0; width: 100vw; aspect-ratio: auto; height: 100%; }
   .palco .foto, .palco .figura { left: -72cqw; top: 62cqw; width: 190cqw; }
-  .palco .bordas { opacity: 1; background: linear-gradient(0deg, rgba(28,28,28,.85), rgba(28,28,28,0) 26%); }
+  .palco .bordas { display: block; position: absolute; inset: 0; z-index: 11; pointer-events: none; background: linear-gradient(0deg, rgba(28,28,28,.85), rgba(28,28,28,0) 26%); }
   .palco .foto { -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%); mask-image: linear-gradient(180deg, transparent, #000 14%); }
   .palco .nome-gigante { left: 6cqw; top: 30cqw; font-size: 19cqw; }
-  .palco .assina { left: 6cqw; bottom: 7cqw; }
+  .assina { left: 6vw; bottom: 7vw; }
   .palco .linha .sob { top: calc(var(--cy) + 32px); }
   .metade { grid-template-columns: 1fr; }
   .metade .foto-lado { min-height: 0; }
@@ -233,11 +233,12 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
       <span class="cabeca" style="left:50%; top:7%"></span>
       <span class="sob rotulo" style="left:50%" data-i18n="rot_inicio">Início</span>
     </div>
-    <div class="assina">
+
+  </div>
+  <div class="assina">
       <p class="rotulo" data-i18n="hero_subtitle">Metodologia de movimento</p>
       <p class="rotulo claro" style="margin-top:8px">por <span class="marca-nome">HelenoAr</span></p>
     </div>
-  </div>
 </section>
 
 <!-- 2 · MANIFESTO (texto) -->
